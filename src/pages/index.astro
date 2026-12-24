@@ -62,7 +62,18 @@ const jsonLd = {
   telephone: '+1-706-569-6566',
   image: photos.storefront.src,
   logo: 'https://classynailspacolumbus.com/logo.svg',
-  priceRange: '$',
+  priceRange: '$$',
+  currenciesAccepted: 'USD',
+  areaServed: 'Columbus, GA',
+  hasMap: site.directions,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Pedicures and manicures',
+    itemListElement: [
+      ...pedicures.map((p) => ({ name: `${p.name} pedicure`, price: p.price })),
+      ...groups[0].items.filter((i) => i.full?.endsWith('manicure')).map((i) => ({ name: i.full!, price: i.price })),
+    ].map((o) => ({ '@type': 'Offer', price: o.price, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: o.name } })),
+  },
   foundingDate: String(site.since),
   address: {
     '@type': 'PostalAddress',
@@ -87,7 +98,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -96,6 +107,11 @@ const jsonLd = {
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href="https://classynailspacolumbus.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content="https://classynailspacolumbus.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="format-detection" content="telephone=no" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={photos.storefront.src} />
@@ -119,12 +135,15 @@ const jsonLd = {
         <a class="link" href="#menu">Menu</a>
         <a class="link only-wide" href="#pedicures">Pedicures</a>
         <a class="link only-wide" href="#gallery">Gallery</a>
-        <a class="link only-wide" href="#visit">Visit</a>
+        <a class="link" href="#visit">Hours<span class="only-wide"> &amp; location</span></a>
       </nav>
       <a class="nav__name" href="#top" aria-label={site.name}>
         <svg class="logo" viewBox={`0 0 ${logo.w} ${logo.h}`} aria-hidden="true"><use href="#logo" /></svg>
       </a>
-      <a class="button nav__book" href={site.booking} target="_blank" rel="noopener">Book online</a>
+      <div class="nav__end">
+        <a class="link nav__phone nums" href={site.phoneHref}>{site.phone}</a>
+        <a class="button nav__book" href={site.booking} target="_blank" rel="noopener">Book online</a>
+      </div>
     </header>
 
     <main id="main">
@@ -143,8 +162,8 @@ const jsonLd = {
         <div class="hero__say" data-rise style="--i:4">
           <p class="hero__line">A nail spa on Talokas Lane in Columbus, Georgia, since {site.since}.</p>
           <p class="hero__status">
-            <span data-open-status>Mon to Sat 9:30 to 7, Sun 12 to 5</span>.
-            Call <a class="link-plain nums" href={site.phoneHref}>{site.phone}</a>
+            <span data-open-status>Mon–Sat 9:30 AM to 7 PM, Sun 12 to 5 PM</span>.
+            <a class="link-plain" href={site.directions} target="_blank" rel="noopener">Get directions</a>
           </p>
           <a class="button" href={site.booking} target="_blank" rel="noopener">Book online, from $20</a>
         </div>
@@ -226,7 +245,7 @@ const jsonLd = {
       <section class="menu wrap" id="menu" aria-labelledby="menu-title">
         <div class="menu__side">
           <h2 class="head menu__title" id="menu-title" data-reveal>The full menu</h2>
-          <p class="menu__hint" data-reveal style="--i:1">Tap anything and we add it up for you.</p>
+          <p class="menu__hint" data-reveal style="--i:1">Tap anything and we add it up for you. A price with a + starts at that amount.</p>
           <ul class="menu__index" data-reveal style="--i:2">
             {order.map(byId).map((g) => (
               <li><a href={`#${g.id}`} data-preview={previewOf(g.id)}>{g.name}</a></li>
@@ -315,12 +334,13 @@ const jsonLd = {
         </div>
         <div class="visit__card" data-reveal>
           <h2 class="visit__title" id="visit-title">Come by</h2>
+          <p class="visit__status" data-open-status></p>
           <address>
             {site.street}<br />{site.city}
           </address>
           <dl class="visit__hours">
             {hoursText.map((h) => (
-              <div>
+              <div data-days={h.on.join(',')}>
                 <dt>{h.days}</dt>
                 <dd class="nums">{h.time}</dd>
               </div>
@@ -388,6 +408,13 @@ const jsonLd = {
       <button class="tally__clear link-plain" type="button" id="tally-clear">Clear</button>
       <a class="button" href={site.booking} target="_blank" rel="noopener">Book this visit</a>
     </aside>
+
+    <!-- On a phone: the three things people come to do, under the thumb. Gives way to the running total. -->
+    <nav class="quick" aria-label="Call, directions and booking">
+      <a class="quick__link" href={site.phoneHref} aria-label={`Call ${site.phone}`}>Call</a>
+      <a class="quick__link" href={site.directions} target="_blank" rel="noopener">Directions</a>
+      <a class="quick__link quick__link--book" href={site.booking} target="_blank" rel="noopener">Book</a>
+    </nav>
 
     <script define:vars={{ hours }} is:inline>
       window.__hours = hours;

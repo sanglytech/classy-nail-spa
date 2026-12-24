@@ -4,7 +4,7 @@
 export const site = {
   name: 'Classy Nails & Spa',
   since: 2009,
-  phone: '706-569-6566',
+  phone: '(706) 569-6566',
   phoneHref: 'tel:+17065696566',
   street: '6361 Talokas Lane, Suite D250',
   city: 'Columbus, GA 31909',
@@ -30,9 +30,10 @@ export const hours = [
   { day: 'Saturday', open: 9 * 60 + 30, close: 19 * 60 },
 ];
 
+// The same hours as people read them. `on` lists the weekdays each row covers (0 is Sunday), so today's row can be marked.
 export const hoursText = [
-  { days: 'Monday to Saturday', time: '9:30 am – 7:00 pm' },
-  { days: 'Sunday', time: '12:00 pm – 5:00 pm' },
+  { days: 'Mon – Sat', time: '9:30 AM – 7:00 PM', on: [1, 2, 3, 4, 5, 6] },
+  { days: 'Sunday', time: '12:00 PM – 5:00 PM', on: [0] },
 ];
 
 // The salon's own photographs. They are still served from the current site's storage;

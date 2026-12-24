@@ -37,14 +37,17 @@
 
 /* 2. Open now? Worked out in the salon's own time zone, whatever the visitor's. */
 (() => {
-  const el = document.querySelector('[data-open-status]');
+  const els = [...document.querySelectorAll('[data-open-status]')];
+  const rows = [...document.querySelectorAll('[data-days]')];
   const hours = window.__hours;
-  if (!el || !hours) return;
+  if (!els.length || !hours) return;
+  // 9:30 AM, 7 PM: the way a clock time is written in the United States.
   const clock = (m) => {
     const h = Math.floor(m / 60);
-    const min = String(m % 60).padStart(2, '0');
-    return `${((h + 11) % 12) + 1}:${min} ${h < 12 ? 'am' : 'pm'}`;
+    const min = m % 60 ? `:${String(m % 60).padStart(2, '0')}` : '';
+    return `${((h + 11) % 12) + 1}${min} ${h < 12 ? 'AM' : 'PM'}`;
   };
+  const say = (text) => els.forEach((el) => (el.textContent = text));
   const update = () => {
     let parts;
     try {
@@ -60,9 +63,10 @@
     if (day < 0 || Number.isNaN(now)) return;
     const today = hours[day];
     const tomorrow = hours[(day + 1) % 7];
-    if (now >= today.open && now < today.close) el.textContent = `Open now until ${clock(today.close)}`;
-    else if (now < today.open) el.textContent = `Opens today at ${clock(today.open)}`;
-    else el.textContent = `Closed now, opens ${tomorrow.day} at ${clock(tomorrow.open)}`;
+    if (now >= today.open && now < today.close) say(`Open now until ${clock(today.close)}`);
+    else if (now < today.open) say(`Closed now, opens today at ${clock(today.open)}`);
+    else say(`Closed now, opens ${tomorrow.day} at ${clock(tomorrow.open)}`);
+    rows.forEach((row) => row.classList.toggle('is-today', row.dataset.days.split(',').includes(String(day))));
   };
   update();
   setInterval(update, 60_000);
