@@ -1,8 +1,8 @@
 /* Classy Nails & Spa
    Direction: "the work fills the screen". The salon's own photographs run edge to edge, the way a
-   phone shows a story, and the words are set over them in one heavy grotesk. The colours come from
-   the first photograph: the hot pink of the French tips, kept for the things you tap, with a pale
-   blush and the pale aqua of the bottle as the fields between the photographs. No dark sections.
+   phone shows a story, and the words are set over them in one heavy grotesk. The main colour is the
+   gold of the embroidered wordmark (sampled from the thread: mid tone, highlight and shadow), on
+   white, with a pale champagne tint of the same gold as the quiet field. No dark sections.
    Written phone first: the base rules are the phone, the wider screens are added below. */
 
 /* ---------- tokens ---------- */
@@ -11,14 +11,12 @@
   --black-step: #1e1e1e;
   --white: #ffffff;
   --white-step: #f1f1f1;
-  --blush: #ffe8f1;
-  --blush-step: #ffd2e3;
-  --aqua: #dcf7f2;
-  --aqua-step: #c3efe7;
+  --tint: #fbf3e1;
+  --tint-step: #f3e2b9;
   --soft: rgb(10 10 10 / 0.7);
   --soft-inv: rgb(255 255 255 / 0.8);
-  --accent: #ff4d94;
-  --accent-step: #ff78ae;
+  --accent: #c8932f;
+  --accent-step: #dca643;
 
   --font: 'Schibsted Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
@@ -46,7 +44,7 @@
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4rem; background: var(--blush); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4rem; background: var(--tint); }
 body {
   margin: 0;
   padding-bottom: calc(var(--bar-h) + var(--safe-b));
@@ -76,7 +74,7 @@ strong { font-weight: 800; }
 summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 ::selection { background: var(--accent); color: var(--black); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 .nums { font-variant-numeric: lining-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -87,7 +85,7 @@ summary::-webkit-details-marker { display: none; }
 .skip { position: absolute; left: var(--margin); top: 0.5rem; z-index: 60; padding: 0.75rem 1rem; background: var(--white); color: var(--black); }
 .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- controls: one solid rectangle, in pink ---------- */
+/* ---------- controls: one solid rectangle, in gold ---------- */
 .button {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3.5rem; padding: 0 1.5rem;
@@ -157,8 +155,8 @@ html:not(.js) .story__tap, html:not(.js) .story__bars { display: none; }
 .hero__status a { display: block; width: fit-content; padding-block: 0.55rem; }
 .hero__book { display: none; }
 
-/* ---------- pedicures: a field of blush under the story ---------- */
-.pedi { background: var(--blush); color: var(--black); padding: var(--section) var(--margin); }
+/* ---------- pedicures: a pale field of the gold under the story ---------- */
+.pedi { background: var(--tint); color: var(--black); padding: var(--section) var(--margin); }
 .pedi__body { margin-top: 2.5rem; }
 .pedi__ask { font-size: var(--step-lead); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
 .pedi__tabs { margin-top: 1rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
@@ -237,11 +235,11 @@ html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .row[aria-pressed='true'] .row__note { color: var(--black); }
 
 /* ---------- gallery: the work, edge to edge with nothing between ---------- */
-.gallery { background: var(--aqua); color: var(--black); padding-block: var(--section) 3rem; }
+.gallery { background: var(--accent); color: var(--black); padding-block: var(--section) 3rem; }
 .gallery__words { padding-inline: var(--margin); font-size: var(--f2); line-height: 0.88; letter-spacing: -0.055em; white-space: nowrap; }
 .gallery__strip { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
 .print { overflow: hidden; }
-.print img { background: var(--aqua-step); }
+.print img { background: var(--tint-step); }
 .print:nth-child(3n + 1) { grid-column: 1 / -1; }
 .print img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .print figcaption { padding: 0.65rem 0.75rem 1.4rem; font-size: var(--step-small); font-weight: 600; line-height: 1.2; }
@@ -268,17 +266,18 @@ html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .visit__photo { position: relative; overflow: hidden; color: var(--white); }
 .visit__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .visit__row { display: block; padding: 1.5rem var(--margin) 1.2rem; text-decoration: none; transition: background-color var(--t-hover) ease, color var(--t-hover) ease; }
-.visit__row:nth-of-type(odd) { background: var(--aqua); }
+.visit__row:nth-of-type(odd) { background: var(--tint); }
 .visit__big { display: block; font-size: 9.6vw; font-weight: 800; line-height: 0.95; letter-spacing: -0.055em; }
 .visit__small { display: block; margin-top: 0.45rem; font-weight: 600; }
 .visit__row .visit__small { color: var(--soft); }
 .visit__row.is-today .visit__small::after { content: ' · today'; }
-a.visit__row:active { background: var(--blush-step); }
+a.visit__row:active { background: var(--tint-step); }
 .visit__row--book, .visit__row--book:nth-of-type(n) { background: var(--accent); color: var(--black); padding-block: 2.2rem 1.8rem; }
 .visit__row--book .visit__small { color: var(--black); }
 
 /* ---------- footer: the mark, as wide as the screen ---------- */
-.footer { background: var(--blush); color: var(--black); padding: 3.5rem var(--margin) 2rem; display: flex; flex-direction: column; }
+.footer { background: var(--white); color: var(--black); padding: 3.5rem var(--margin) 2rem; display: flex; flex-direction: column; }
+.footer__mark { color: var(--accent); }
 .footer__mark .logo { width: 100%; height: auto; }
 .footer__row { margin-top: 2.5rem; }
 .footer__reach { font-size: var(--step-lead); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; }
@@ -301,7 +300,7 @@ a.visit__row:active { background: var(--blush-step); }
 }
 .quick__link {
   display: flex; align-items: center; justify-content: center; min-height: 3.5rem;
-  background: var(--blush); color: var(--black); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
+  background: var(--tint); color: var(--black); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease;
 }
 .quick__link--book { background: var(--accent); color: var(--black); }
@@ -317,7 +316,7 @@ a.visit__row:active { background: var(--blush-step); }
 }
 .tally.is-on { transform: none; visibility: visible; transition: transform 420ms var(--ease-out), visibility 0s; }
 .tally__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 0.5rem var(--margin); padding-bottom: calc(0.5rem + var(--safe-b)); }
-.tally__toggle { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.75rem; min-height: 3.5rem; padding: 0.35rem 0.9rem; background: var(--blush); color: var(--black); line-height: 1.15; align-content: center; }
+.tally__toggle { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.75rem; min-height: 3.5rem; padding: 0.35rem 0.9rem; background: var(--tint); color: var(--black); line-height: 1.15; align-content: center; }
 .tally__count { grid-column: 1 / -1; font-size: var(--step-small); font-weight: 600; }
 .tally__total { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
 .tally__see { justify-self: end; font-size: var(--step-small); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.09em; }
@@ -374,13 +373,14 @@ a.visit__row:active { background: var(--blush-step); }
   .quick { display: none; }
 
   .nav { position: sticky; background: var(--white); color: var(--black); display: grid; grid-template-columns: auto 1fr auto; column-gap: clamp(2rem, 8vw, 10rem); }
+  .nav__name { color: var(--accent); }
   .nav__name .logo { height: 2.25rem; }
   .nav__links { justify-content: space-between; gap: 1rem; }
   .nav__end { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); }
   .nav__phone { display: none; }
   .nav__book { min-height: 2.875rem; padding: 0 1.25rem; }
 
-  .hero { height: auto; min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--blush); color: var(--black); }
+  .hero { height: auto; min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--tint); color: var(--black); }
   .story { color: var(--white); }
   .story { position: relative; inset: auto; grid-column: 2; grid-row: 1; }
   .story::after { background: linear-gradient(to bottom, rgb(10 10 10 / 0.66), rgb(10 10 10 / 0) 24%); /* taste-skill-ignore: neutral scrim under text on a photograph */ }
@@ -466,10 +466,10 @@ a.visit__row:active { background: var(--blush-step); }
 @media (hover: hover) and (pointer: fine) {
   .row:hover { background: var(--white-step); }
   .row[aria-pressed='true']:hover { background: var(--accent-step); }
-  .pedi__tab:not([aria-selected='true']):hover { background: var(--blush-step); }
-  a.visit__row:hover { background: var(--blush-step); }
+  .pedi__tab:not([aria-selected='true']):hover { background: var(--tint-step); }
+  a.visit__row:hover { background: var(--tint-step); }
   .visit__row--book:hover, .visit__row--book:nth-of-type(n):hover { background: var(--accent-step); }
-  .quick__link:hover { background: var(--blush-step); }
+  .quick__link:hover { background: var(--tint-step); }
   .group__pic { transition: transform 700ms var(--ease-out); }
   .group__summary:hover .group__pic { transform: scale(1.05); }
   .print img { transition: transform 700ms var(--ease-out); }
