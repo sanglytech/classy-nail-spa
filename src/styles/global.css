@@ -85,10 +85,10 @@ summary::-webkit-details-marker { display: none; }
 .skip { position: absolute; left: var(--margin); top: 0.5rem; z-index: 60; padding: 0.75rem 1rem; background: var(--white); color: var(--black); }
 .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- controls: one solid rectangle, in gold ---------- */
+/* ---------- controls: one shape, fully round, in gold ---------- */
 .button {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3.5rem; padding: 0 1.5rem;
+  min-height: 3.5rem; padding: 0 1.75rem; border-radius: 999px;
   background: var(--accent); color: var(--black);
   font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
@@ -162,14 +162,14 @@ html:not(.js) .story__tap, html:not(.js) .story__bars { display: none; }
 .pedi__tabs { margin-top: 1rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
 html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .pedi__tab {
-  height: 4.25rem; display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: var(--white);
   font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.04em;
   transition: background-color var(--t-ui) ease, color var(--t-ui) ease, transform var(--t-press) var(--ease-out);
 }
 .pedi__tab:active { transform: scale(0.94); }
 .pedi__tab[aria-selected='true'] { background: var(--accent); color: var(--black); }
-.pedi__panels { margin-top: 4px; }
+.pedi__panels { margin-top: 0.75rem; }
 .pedi__panel { background: var(--white); color: var(--black); padding: 1.25rem; }
 .pedi__panel + .pedi__panel { margin-top: 4px; }
 .js .pedi__panel { display: none; margin-top: 0; }
@@ -217,7 +217,7 @@ html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .group__from { flex: none; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; font-weight: 600; }
 .group__from::after { content: '+'; font-size: 1.6rem; font-weight: 400; line-height: 0.7; width: 0.7em; text-align: center; transition: transform var(--t-ui) var(--ease-out); }
 .group[open] > .group__summary .group__from::after { transform: rotate(45deg); }
-[data-count]:not(:empty) { padding: 0.1rem 0.4rem; background: var(--accent); color: var(--black); font-weight: 800; }
+[data-count]:not(:empty) { padding: 0.1rem 0.65rem; border-radius: 999px; background: var(--accent); color: var(--black); font-weight: 800; }
 [data-count]:not(:empty) + [data-from] { display: none; }
 .group__body { padding: 1rem 0 1.75rem; }
 .group__intro { padding-inline: var(--margin); margin-bottom: 0.5rem; color: var(--soft); max-width: 44ch; }
@@ -294,12 +294,12 @@ a.visit__row:active { background: var(--tint-step); }
 /* ---------- the bar under the thumb: call, directions, book ---------- */
 .quick {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-  display: grid; grid-template-columns: 1fr 1.3fr 1.55fr; gap: 4px;
+  display: grid; grid-template-columns: 1fr 1.3fr 1.55fr; gap: 6px;
   padding: 0.5rem var(--margin); padding-bottom: calc(0.5rem + var(--safe-b));
   background: var(--white);
 }
 .quick__link {
-  display: flex; align-items: center; justify-content: center; min-height: 3.5rem;
+  display: flex; align-items: center; justify-content: center; min-height: 3.5rem; border-radius: 999px;
   background: var(--tint); color: var(--black); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease;
 }
@@ -315,11 +315,17 @@ a.visit__row:active { background: var(--tint-step); }
   transition: transform 420ms var(--ease-out), visibility 0s linear 420ms;
 }
 .tally.is-on { transform: none; visibility: visible; transition: transform 420ms var(--ease-out), visibility 0s; }
-.tally__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 0.5rem var(--margin); padding-bottom: calc(0.5rem + var(--safe-b)); }
-.tally__toggle { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.75rem; min-height: 3.5rem; padding: 0.35rem 0.9rem; background: var(--tint); color: var(--black); line-height: 1.15; align-content: center; }
-.tally__count { grid-column: 1 / -1; font-size: var(--step-small); font-weight: 600; }
+.tally__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 0.5rem var(--margin); padding-bottom: calc(0.5rem + var(--safe-b)); }
+.tally__toggle { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.75rem; min-height: 3.5rem; padding: 0.35rem 1.15rem; border-radius: 1.75rem; background: var(--tint); color: var(--black); line-height: 1.15; align-content: center; }
+.tally__count { grid-column: 1 / -1; font-size: var(--step-small); font-weight: 600; white-space: nowrap; }
+.tally__bar .button { padding-inline: 1.15rem; }
+@media (max-width: 22.4em) {
+  .tally__count { white-space: normal; }
+  .tally__toggle { padding-inline: 0.9rem; column-gap: 0.5rem; }
+  .tally__bar .button { padding-inline: 0.8rem; }
+}
 .tally__total { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
-.tally__see { justify-self: end; font-size: var(--step-small); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.09em; }
+.tally__see { justify-self: end; white-space: nowrap; font-size: var(--step-small); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.09em; }
 .tally__sheet { max-height: min(60svh, 30rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem var(--margin) 0.5rem; }
 .tally__list li { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.3rem; }
 .tally__list .tally__item { flex: 1 1 auto; font-weight: 600; }
