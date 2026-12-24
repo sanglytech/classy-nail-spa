@@ -382,13 +382,20 @@ a.visit__row:active { background: var(--tint-step); }
 
 /* ---------- from a small tablet up: the story takes one half, the words the other ---------- */
 @media (min-width: 48em) {
-  :root { --f1: 13.4vw; --f2: 7.6vw; --nav-h: 4.5rem; }
+  :root { --f1: 13.4vw; --f2: 7.6vw; --nav-pill: 3.5rem; --nav-gap: 0.75rem; --nav-h: 5rem; }
   html { scroll-padding-top: calc(var(--nav-h) + 1rem); }
   body { padding-bottom: 0; }
   .only-wide { display: inline; }
   .quick { display: none; }
 
-  .nav { position: sticky; background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--black); display: grid; grid-template-columns: auto 1fr auto; column-gap: clamp(2rem, 8vw, 10rem); }
+  /* the header is a glass pill that floats over the page, the first photograph included */
+  .nav {
+    position: sticky; top: var(--nav-gap); left: auto; right: auto;
+    height: var(--nav-pill); margin: var(--nav-gap) var(--margin) 0; padding-inline: 1.5rem 0.3rem; border-radius: 999px;
+    background: rgb(255 255 255 / 0.72); box-shadow: var(--glass-float); color: var(--black);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); /* taste-skill-ignore: the owner asked for a see-through glass style */
+    display: grid; grid-template-columns: auto 1fr auto; column-gap: clamp(2rem, 8vw, 10rem);
+  }
   .nav__name { color: var(--accent); }
   .nav__name .logo { height: 2.25rem; }
   .nav__links { justify-content: space-between; gap: 1rem; }
@@ -396,15 +403,16 @@ a.visit__row:active { background: var(--tint-step); }
   .nav__phone { display: none; }
   .nav__book { min-height: 2.875rem; padding: 0 1.25rem; }
 
-  .hero { height: auto; min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--tint); color: var(--black); }
+  .hero { height: auto; min-height: 100svh; margin-top: calc(-1 * (var(--nav-pill) + var(--nav-gap))); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--tint); color: var(--black); }
   .story { color: var(--white); }
   .story { position: relative; inset: auto; grid-column: 2; grid-row: 1; }
-  .story::after { background: linear-gradient(to bottom, rgb(10 10 10 / 0.66), rgb(10 10 10 / 0) 24%); /* taste-skill-ignore: neutral scrim under text on a photograph */ }
-  /* Some photographs were saved with white bars at their sides: set wider than the frame, the bars fall outside. */
+  .story::after { background: linear-gradient(to top, rgb(10 10 10 / 0.66), rgb(10 10 10 / 0) 24%); /* taste-skill-ignore: neutral scrim under text on a photograph */ }
+  /* Some photographs were saved with white bars at their sides and a stamp near the top: set wider and
+     taller than the frame, both fall outside it. */
   .story__slide { overflow: hidden; }
-  .story__slide img { width: 160%; max-width: none; margin-left: -30%; object-position: 50% 85%; }
-  .story__bars { top: 1.25rem; left: 1.25rem; right: 1.25rem; }
-  .story__slide figcaption { top: 2.25rem; left: 1.25rem; }
+  .story__slide img { position: relative; top: -28%; width: 175%; height: 128%; max-width: none; margin-left: calc(-75% * var(--x, 0.5)); object-position: 50% 100%; }
+  .story__bars { top: auto; bottom: 1.25rem; left: 1.25rem; right: 1.25rem; }
+  .story__slide figcaption { top: auto; bottom: 2.25rem; left: 1.25rem; }
   .story__tap--prev { width: 40%; }
   .story__tap--next { width: 60%; }
   .hero__text { position: static; grid-column: 1; grid-row: 1; align-self: end; padding: var(--margin); pointer-events: auto; }
@@ -437,8 +445,8 @@ a.visit__row:active { background: var(--tint-step); }
   .print { display: flex; flex-direction: column; }
   .print:nth-child(1) img { flex: 1 1 auto; height: 0; min-height: 100%; aspect-ratio: auto; }
   .print:nth-child(3n + 1) figcaption { padding-inline: 0.75rem; }
-  .print:nth-child(7) { grid-column: span 2; }
-  .print:nth-child(7) img { aspect-ratio: 2; }
+  .print:nth-child(6), .print:nth-child(7) { grid-column: span 2; }
+  .print:nth-child(6) img, .print:nth-child(7) img { aspect-ratio: 2; }
 
   .about__photo img { height: 78svh; }
   .about__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: 3.5rem; }
@@ -456,8 +464,23 @@ a.visit__row:active { background: var(--tint-step); }
   .footer__find { grid-column: auto; }
   .footer__legal { padding-top: 4rem; }
 
-  .tally__bar { grid-template-columns: minmax(0, 24rem) auto; justify-content: space-between; }
-  .tally__sheet { max-width: 40rem; }
+  .tally__bar { grid-template-columns: minmax(0, 20rem) auto; justify-content: center; gap: 8px; padding-bottom: calc(1rem + var(--safe-b)); }
+  .tally__sheet { max-width: 31.5rem; margin-inline: auto; }
+}
+
+/* ---------- upright tablets: the photograph column is as narrow as a phone, so it takes the phone's crops ---------- */
+@media (min-width: 48em) and (max-aspect-ratio: 1/1) {
+  .story__slide img { position: static; width: 100%; height: 100%; margin-left: 0; object-position: var(--pos, 50% 30%); }
+}
+
+/* ---------- tablet: the header has no phone number yet, so the three actions float as a glass dock ---------- */
+@media (min-width: 48em) and (max-width: 71.99em) {
+  body { padding-bottom: calc(var(--bar-h) + 1.5rem + var(--safe-b)); }
+  .quick { display: grid; left: 50%; right: auto; width: min(30rem, 100% - 2 * var(--margin)); padding: 0 0 calc(1rem + var(--safe-b)); transform: translateX(-50%); gap: 8px; }
+  .hero__book { display: none; }
+  .hero__text { padding-bottom: calc(var(--bar-h) + 2rem + var(--safe-b)); }
+  .story__bars { bottom: calc(var(--bar-h) + 1.75rem + var(--safe-b)); }
+  .story__slide figcaption { bottom: calc(var(--bar-h) + 2.75rem + var(--safe-b)); }
 }
 
 /* ---------- wide: two columns of the menu ---------- */

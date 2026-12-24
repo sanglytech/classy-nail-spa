@@ -55,10 +55,10 @@ const promises = [
 
 // The first screen is a story: the salon's own work, one photograph at a time.
 const story = [
-  { photo: photos.n1, alt: 'Almond nails with hot pink French tips, holding a teal bottle', caption: 'Hot pink French tips', pos: '18% 30%' },
-  { photo: photos.n4, alt: 'Long coffin nails in white and nude with rhinestones and sculpted flowers', caption: 'Long coffin set with stones and flowers', pos: '22% 35%' },
-  { photo: photos.n2, alt: 'Nude almond nails with white swirls', caption: 'White swirls on nude', pos: '100% 35%' },
-  { photo: photos.n5, alt: 'Square nails with pink outlines and pink marble accents', caption: 'Pink outline and marble', pos: '35% 35%' },
+  { photo: photos.n1, alt: 'Almond nails with hot pink French tips, holding a teal bottle', caption: 'Hot pink French tips', pos: '18% 30%', x: 0.5 },
+  { photo: photos.n4, alt: 'Long coffin nails in white and nude with rhinestones and sculpted flowers', caption: 'Long coffin set with stones and flowers', pos: '22% 35%', x: 0.08 },
+  { photo: photos.n2, alt: 'Nude almond nails with white swirls', caption: 'White swirls on nude', pos: '100% 35%', x: 0.95 },
+  { photo: photos.n5, alt: 'Square nails with pink outlines and pink marble accents', caption: 'Pink outline and marble', pos: '35% 35%', x: 0.5 },
 ];
 
 const lowest = Math.min(...pedicures.map((p) => p.price));
@@ -167,8 +167,8 @@ const jsonLd = {
           {story.map((s, i) => (
             <figure class={`story__slide${i === 0 ? ' is-on' : ''}`}>
               {i === 0
-                ? <img src={s.photo.src} width={s.photo.w} height={s.photo.h} alt={s.alt} fetchpriority="high" style={`--pos:${s.pos}`} />
-                : <img data-src={s.photo.src} width={s.photo.w} height={s.photo.h} alt={s.alt} style={`--pos:${s.pos}`} />}
+                ? <img src={s.photo.src} width={s.photo.w} height={s.photo.h} alt={s.alt} fetchpriority="high" style={`--pos:${s.pos};--x:${s.x}`} />
+                : <img data-src={s.photo.src} width={s.photo.w} height={s.photo.h} alt={s.alt} style={`--pos:${s.pos};--x:${s.x}`} />}
               <figcaption>{s.caption}</figcaption>
             </figure>
           ))}
