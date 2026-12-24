@@ -1,0 +1,397 @@
+---
+import '../styles/global.css';
+import { site, hours, hoursText, photos } from '../data/site';
+import { pedicures, groups, waxing, money } from '../data/menu';
+import { logo } from '../data/logo';
+
+const year = new Date().getFullYear();
+const title = 'Classy Nails & Spa | Nail salon in Columbus, GA';
+const description =
+  'Manicures, pedicures, acrylics, dipping powder, Gel X and waxing on Talokas Lane in Columbus, Georgia, since 2009. See every price and book online.';
+
+// Two columns of the menu on wide screens; `order` restores the reading order on a phone.
+const order = ['manicure', 'manicure-extras', 'pedicure-extras', 'acrylic', 'dipping', 'builder-gel', 'gel-x', 'gel-polish', 'enhancement-extras', 'kids'];
+const byId = (id: string) => groups.find((g) => g.id === id)!;
+const columns = [
+  ['manicure', 'manicure-extras', 'pedicure-extras', 'kids'].map(byId),
+  ['acrylic', 'dipping', 'builder-gel', 'gel-x', 'gel-polish', 'enhancement-extras'].map(byId),
+];
+
+// The photograph shown beside the menu for each group.
+const previews = [
+  { key: 'manicure', photo: photos.n2, groups: ['manicure'] },
+  { key: 'art', photo: photos.n3, groups: ['manicure-extras', 'enhancement-extras'] },
+  { key: 'room', photo: photos.roomTall, groups: ['pedicure-extras'] },
+  { key: 'acrylic', photo: photos.n4, groups: ['acrylic'] },
+  { key: 'dipping', photo: photos.n9, groups: ['dipping'] },
+  { key: 'builder', photo: photos.n6, groups: ['builder-gel'] },
+  { key: 'gelx', photo: photos.n7, groups: ['gel-x'] },
+  { key: 'polish', photo: photos.n5, groups: ['gel-polish'] },
+  { key: 'kids', photo: photos.n8, groups: ['kids'] },
+];
+const previewOf = (groupId: string) => previews.find((p) => p.groups.includes(groupId))!.key;
+
+const facts = [
+  { label: 'Open since', value: String(site.since) },
+  { label: 'Gel polish', value: 'Guaranteed for 14 days' },
+  { label: 'Tools', value: 'Sterilized, with disposable files, buffers and liners' },
+  { label: 'Products', value: 'Only the most trusted brands' },
+];
+
+const gallery = [
+  { photo: photos.n4, alt: 'Long coffin nails in white and nude with rhinestones and sculpted flowers', caption: 'Long coffin set with stones and flowers', slot: 'a1' },
+  { photo: photos.n5, alt: 'Square nails with pink outlines and pink marble accents', caption: 'Pink outline and marble', slot: 'a2' },
+  { photo: photos.n3, alt: 'Almond nails outlined in black with small star accents', caption: 'Black outline French with stars', slot: 'b1' },
+  { photo: photos.n9, alt: 'Short natural nails with flecks of gold foil', caption: 'Short and natural, with gold foil', slot: 'b2' },
+  { photo: photos.n6, alt: 'French tips finished with a line of silver glitter', caption: 'French tips with a glitter line', slot: 'c1' },
+  { photo: photos.n2, alt: 'Nude almond nails with white swirls', caption: 'White swirls on nude', slot: 'c2' },
+  { photo: photos.n8, alt: 'Soft pink almond nails with a tiny heart, holding a car key', caption: 'Soft pink with a single heart', slot: 'd1' },
+];
+
+// Georgia, drawn from its border coordinates, with Columbus marked on the Chattahoochee.
+const border = [[-85.605,34.985],[-84.32,34.99],[-83.62,34.99],[-83.11,35.0],[-83.35,34.72],[-83.07,34.52],[-82.9,34.48],[-82.72,34.15],[-82.56,33.94],[-82.25,33.75],[-82.03,33.53],[-81.93,33.34],[-81.7,33.1],[-81.49,32.95],[-81.41,32.63],[-81.28,32.55],[-81.13,32.12],[-80.89,32.03],[-81.13,31.72],[-81.18,31.5],[-81.3,31.2],[-81.4,30.95],[-81.45,30.71],[-81.9,30.83],[-82.02,30.79],[-82.04,30.36],[-82.21,30.57],[-83.5,30.65],[-84.86,30.71],[-85.0,31.0],[-85.1,31.55],[-85.05,32.06],[-84.93,32.3],[-85.0,32.5],[-85.18,32.87]];
+const project = ([lon, lat]: number[]) => [Math.round((lon + 85.7) * 84.15), Math.round((35.1 - lat) * 100)];
+const georgia = border.map(project).map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ') + ' Z';
+const [cx, cy] = project([-84.93, 32.49]);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NailSalon',
+  name: site.name,
+  url: 'https://classynailspacolumbus.com/',
+  telephone: '+1-706-569-6566',
+  image: photos.storefront.src,
+  logo: 'https://classynailspacolumbus.com/logo.svg',
+  priceRange: '$',
+  foundingDate: String(site.since),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '6361 Talokas Lane, Suite D250',
+    addressLocality: 'Columbus',
+    addressRegion: 'GA',
+    postalCode: '31909',
+    addressCountry: 'US',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 32.536656, longitude: -84.878785 },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:30',
+      closes: '19:00',
+    },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '12:00', closes: '17:00' },
+  ],
+  sameAs: site.social.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://classynailspacolumbus.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={photos.storefront.src} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#menu">Skip to the menu and prices</a>
+
+    <!-- The wordmark, drawn once and reused in the bar and the footer -->
+    <svg class="sr-only" aria-hidden="true" focusable="false">
+      <symbol id="logo" viewBox={`0 0 ${logo.w} ${logo.h}`}><path fill-rule="evenodd" d={logo.d} /></symbol>
+    </svg>
+
+    <header class="nav">
+      <nav class="nav__links" aria-label="Sections">
+        <a class="link" href="#menu">Menu</a>
+        <a class="link only-wide" href="#pedicures">Pedicures</a>
+        <a class="link only-wide" href="#gallery">Gallery</a>
+        <a class="link only-wide" href="#visit">Visit</a>
+      </nav>
+      <a class="nav__name" href="#top" aria-label={site.name}>
+        <svg class="logo" viewBox={`0 0 ${logo.w} ${logo.h}`} aria-hidden="true"><use href="#logo" /></svg>
+      </a>
+      <a class="button nav__book" href={site.booking} target="_blank" rel="noopener">Book online</a>
+    </header>
+
+    <main id="main">
+      <!-- Hero: the name stepping across the screen, two photographs set against the step -->
+      <section class="hero" id="top">
+        <figure class="hero__small" data-rise style="--i:3">
+          <img src={photos.roomWide.src} width={photos.roomWide.w} height={photos.roomWide.h} alt={photos.roomWide.alt} />
+        </figure>
+        <h1 class="hero__title">
+          <span class="line"><span data-line style="--i:0">Classy</span></span>
+          <span class="line line--step"><span data-line style="--i:1">Nails &amp; Spa</span></span>
+        </h1>
+        <figure class="hero__tall" data-rise style="--i:2">
+          <img src={photos.n1.src} width={photos.n1.w} height={photos.n1.h} alt="Almond nails with hot pink French tips, holding a teal bottle" fetchpriority="high" />
+        </figure>
+        <div class="hero__say" data-rise style="--i:4">
+          <p class="hero__line">A nail spa on Talokas Lane in Columbus, Georgia, since {site.since}.</p>
+          <p class="hero__status">
+            <span data-open-status>Mon to Sat 9:30 to 7, Sun 12 to 5</span>.
+            Call <a class="link-plain nums" href={site.phoneHref}>{site.phone}</a>
+          </p>
+          <a class="button" href={site.booking} target="_blank" rel="noopener">Book online, from $20</a>
+        </div>
+      </section>
+
+      <!-- About: a wide photograph of the door, a colour tile with the place on the map, four facts -->
+      <section class="about wrap" id="about" aria-labelledby="about-title">
+        <h2 class="head" id="about-title" data-reveal>On Talokas Lane since {site.since}</h2>
+        <p class="about__lead" data-reveal style="--i:1">
+          Classy Nails and Spa was welcomed by the local community in {site.since}. We work hard to make sure every client gets
+          priority service from the most experienced nail technicians in the area.
+        </p>
+        <div class="about__tiles">
+          <figure class="about__photo">
+            <div class="shutter" data-reveal>
+              <img src={photos.storefront.src} width={photos.storefront.w} height={photos.storefront.h} alt={photos.storefront.alt} loading="lazy" />
+            </div>
+            <figcaption data-reveal style="--i:2">
+              From the minute you step in, you relax: fresh citrus scents, flowers on every surface, and plush massaging chairs.
+            </figcaption>
+          </figure>
+          <div class="about__side">
+            <div class="about__map" data-reveal style="--i:1">
+              <svg viewBox="0 0 415 485" role="img" aria-label="Outline of Georgia with Columbus marked on its western edge">
+                <path d={georgia} />
+                <circle cx={cx} cy={cy} r="15" />
+              </svg>
+              <p>Columbus, Georgia</p>
+            </div>
+            <dl class="about__facts" data-reveal style="--i:2">
+              {facts.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pedicures: a statement, then the six of them as a table pushed to the right -->
+      <section class="lineup" id="pedicures" aria-labelledby="pedicures-title">
+        <div class="wrap">
+          <h2 class="head lineup__head" id="pedicures-title" data-reveal>
+            <span>Six pedicures,</span> <span>30 to 60 minutes</span>
+          </h2>
+          <div class="lineup__body">
+            <figure class="lineup__photo">
+              <div class="shutter" data-reveal>
+                <img src={photos.roomTall.src} width={photos.roomTall.w} height={photos.roomTall.h} alt={photos.roomTall.alt} loading="lazy" />
+              </div>
+            </figure>
+            <div class="lineup__table">
+              <ul class="lineup__rows">
+                {pedicures.map((p, i) => (
+                  <li data-reveal style={`--i:${i}`}>
+                    <button class="lineup__row pick" type="button" data-item={p.id} data-name={`${p.name} pedicure`} data-price={p.price} aria-pressed="false">
+                      <span class="lineup__name">{p.name} <span class="lineup__time nums">{p.minutes} minutes</span></span>
+                      <span class="lineup__what">
+                        {p.includes}
+                        {p.scents && <span class="lineup__scents">Scents: {p.scents}.</span>}
+                      </span>
+                      <span class="lineup__price nums">${p.price}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p class="lineup__note" data-reveal>
+                Add gel color to any pedicure for $20, with no charge for take off. Foot massage and the other
+                <a class="link-plain" href="#pedicure-extras">pedicure extras</a> are in the menu below.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The full menu: prices set like a menu, a photograph that follows the group you are reading -->
+      <section class="menu wrap" id="menu" aria-labelledby="menu-title">
+        <div class="menu__side">
+          <h2 class="head menu__title" id="menu-title" data-reveal>The full menu</h2>
+          <p class="menu__hint" data-reveal style="--i:1">Tap anything and we add it up for you.</p>
+          <ul class="menu__index" data-reveal style="--i:2">
+            {order.map(byId).map((g) => (
+              <li><a href={`#${g.id}`} data-preview={previewOf(g.id)}>{g.name}</a></li>
+            ))}
+          </ul>
+          <div class="menu__frame" data-reveal style="--i:3">
+            {previews.map((p, i) => (
+              <img class={i === 0 ? 'is-on' : ''} data-preview-img={p.key} src={p.photo.src} width={p.photo.w} height={p.photo.h} alt="" loading="lazy" />
+            ))}
+          </div>
+        </div>
+
+        <div class="menu__list">
+          {columns.map((col) => (
+            <div class="menu__col">
+              {col.map((g) => (
+                <section class="group" id={g.id} style={`--order:${order.indexOf(g.id)}`} data-preview={previewOf(g.id)} aria-labelledby={`${g.id}-title`}>
+                  <h3 class="group__name" id={`${g.id}-title`} data-reveal>{g.name}</h3>
+                  {g.intro && <p class="group__intro" data-reveal style="--i:1">{g.intro}</p>}
+                  <ul class="group__rows" data-reveal style="--i:2">
+                    {g.items.map((item) => (
+                      <li>
+                        <button class="row pick" type="button" data-item={item.id} data-name={item.full ?? `${item.name}, ${g.short}`} data-price={item.price} data-plus={item.plus ? '1' : undefined} aria-pressed="false">
+                          <span class="row__line">
+                            <span class="row__name">{item.name}</span>
+                            <span class="row__price nums">{money(item)}</span>
+                          </span>
+                          {item.note && <span class="row__note">{item.note}</span>}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Waxing: plain names in columns -->
+      <section class="book wrap" id="waxing" aria-labelledby="waxing-title">
+        <div class="book__side">
+          <h2 class="book__title" id="waxing-title" data-reveal>Waxing</h2>
+          <p class="book__note" data-reveal style="--i:1">
+            Priced per area. Call <a class="link-plain nums" href={site.phoneHref}>{site.phone}</a> with any question.
+          </p>
+        </div>
+        <ul class="book__names" data-reveal style="--i:2">
+          {waxing.map((w) => (
+            <li>
+              <button class="book__name pick" type="button" data-item={w.id} data-name={`${w.name} wax`} data-price={w.price} data-plus={w.plus ? '1' : undefined} aria-pressed="false">
+                <span>{w.name}</span> <span class="nums">{money(w)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Gallery: the work, in staggered pairs -->
+      <section class="gallery" id="gallery" aria-label="Nails from our chairs">
+        <div class="wrap gallery__grid">
+          {gallery.map((g) => (
+            <figure class={`gallery__item gallery__item--${g.slot}`}>
+              <div class="shutter" data-reveal>
+                <img src={g.photo.src} width={g.photo.w} height={g.photo.h} alt={g.alt} loading="lazy" />
+              </div>
+              <figcaption data-reveal style="--i:2">{g.caption}</figcaption>
+            </figure>
+          ))}
+          <p class="gallery__more" data-reveal>
+            Every set here was done in our chairs.
+            <a class="link-plain" href={site.social[0].href} target="_blank" rel="noopener">See more on Instagram</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Visit: one card on the real map of the street -->
+      <section class="visit" id="visit" aria-labelledby="visit-title">
+        <div class="visit__map">
+          <iframe
+            title="Map showing Classy Nails and Spa on Talokas Lane, Columbus"
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3363.606464944663!2d-84.878785!3d32.536656!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f3346d429563cb%3A0xcb633f101995aa6d!2sClassy%20Nails%20and%20Spa!5e0!3m2!1sen!2sus!4v1735183179271!5m2!1sen!2sus"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            tabindex="-1"></iframe>
+        </div>
+        <div class="visit__card" data-reveal>
+          <h2 class="visit__title" id="visit-title">Come by</h2>
+          <address>
+            {site.street}<br />{site.city}
+          </address>
+          <dl class="visit__hours">
+            {hoursText.map((h) => (
+              <div>
+                <dt>{h.days}</dt>
+                <dd class="nums">{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="visit__links">
+            <a class="link-plain nums" href={site.phoneHref}>{site.phone}</a>
+            <a class="link-plain" href={site.directions} target="_blank" rel="noopener">Get directions</a>
+          </p>
+          <a class="button visit__book" href={site.booking} target="_blank" rel="noopener">Book online</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer: the name first, the ways to reach us under it -->
+    <footer class="footer">
+      <div class="footer__mark wrap">
+        <svg class="logo" viewBox={`0 0 ${logo.w} ${logo.h}`} role="img" aria-label={site.name}><use href="#logo" /></svg>
+      </div>
+      <div class="footer__row wrap">
+        <ul class="footer__reach">
+          <li><a class="link nums" href={site.phoneHref}>{site.phone}</a></li>
+          <li><a class="link" href={site.booking} target="_blank" rel="noopener">Book online</a></li>
+          <li><a class="link" href={site.directions} target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+        <div class="footer__cols">
+          <nav aria-label="Footer">
+            <p>On this page</p>
+            <ul>
+              <li><a class="link" href="#about">About</a></li>
+              <li><a class="link" href="#pedicures">Pedicures</a></li>
+              <li><a class="link" href="#menu">Menu and prices</a></li>
+              <li><a class="link" href="#waxing">Waxing</a></li>
+              <li><a class="link" href="#gallery">Gallery</a></li>
+            </ul>
+          </nav>
+          <div>
+            <p>Follow</p>
+            <ul>
+              {site.social.map((s) => (
+                <li><a class="link" href={s.href} target="_blank" rel="noopener">{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p>Find us</p>
+            <ul>
+              <li>{site.street}</li>
+              <li>{site.city}</li>
+              {hoursText.map((h) => <li class="nums">{h.days}, {h.time}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__legal wrap">
+        <p>© {year} {site.name}. Professional nail care in Columbus, Georgia.</p>
+        <a class="link-plain" href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <!-- The running total. Hidden until something is picked. -->
+    <aside class="tally" id="tally" aria-label="Your visit" aria-live="polite" inert>
+      <p class="tally__sum"><span id="tally-count"></span><span class="tally__names" id="tally-names"></span></p>
+      <p class="tally__total nums" id="tally-total"></p>
+      <button class="tally__clear link-plain" type="button" id="tally-clear">Clear</button>
+      <a class="button" href={site.booking} target="_blank" rel="noopener">Book this visit</a>
+    </aside>
+
+    <script define:vars={{ hours }} is:inline>
+      window.__hours = hours;
+    </script>
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>
