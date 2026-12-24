@@ -15,6 +15,13 @@
   --tint-step: #f3e2b9;
   --soft: rgb(10 10 10 / 0.7);
   --soft-inv: rgb(255 255 255 / 0.8);
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.8);
+  --glass-gold: rgb(200 147 47 / 0.8);
+  --glass-gold-step: rgb(220 166 67 / 0.88);
+  --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  --glass-float: inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 0 0 1px rgb(10 10 10 / 0.05), 0 8px 24px rgb(10 10 10 / 0.14);
+  --glass-blur: blur(18px) saturate(1.7);
   --accent: #c8932f;
   --accent-step: #dca643;
 
@@ -85,11 +92,12 @@ summary::-webkit-details-marker { display: none; }
 .skip { position: absolute; left: var(--margin); top: 0.5rem; z-index: 60; padding: 0.75rem 1rem; background: var(--white); color: var(--black); }
 .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- controls: one shape, fully round, in gold ---------- */
+/* ---------- controls: one shape, fully round, in see-through gold glass ---------- */
 .button {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3.5rem; padding: 0 1.75rem; border-radius: 999px;
-  background: var(--accent); color: var(--black);
+  background: var(--glass-gold); color: var(--black); box-shadow: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); /* taste-skill-ignore: the owner asked for a see-through glass style */
   font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
 }
@@ -97,7 +105,7 @@ summary::-webkit-details-marker { display: none; }
 .link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; text-decoration-thickness: 0.09em; transition: text-decoration-color var(--t-hover) ease; }
 .link-plain { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.09em; }
 @media (hover: hover) and (pointer: fine) {
-  .button:hover { background: var(--accent-step); }
+  .button:hover { background: var(--glass-gold-step); }
   .link:hover { text-decoration-color: currentColor; }
   .link-plain:hover { text-decoration-thickness: 0.16em; }
 }
@@ -119,7 +127,7 @@ summary::-webkit-details-marker { display: none; }
 /* ---------- hero: a story of our own work, the name held over it ---------- */
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
-  height: calc(100svh - var(--bar-h) - var(--safe-b)); min-height: 33rem;
+  height: 100svh; min-height: 37.5rem;
   background: var(--black); color: var(--white);
 }
 .story { position: absolute; inset: 0; }
@@ -142,7 +150,7 @@ summary::-webkit-details-marker { display: none; }
 .story__tap:focus-visible { outline-offset: -8px; }
 html:not(.js) .story__tap, html:not(.js) .story__bars { display: none; }
 
-.hero__text { position: absolute; z-index: 3; left: var(--margin); right: var(--margin); bottom: 1rem; pointer-events: none; }
+.hero__text { position: absolute; z-index: 3; left: var(--margin); right: var(--margin); bottom: calc(1rem + var(--bar-h) + var(--safe-b)); pointer-events: none; }
 .hero__text a { pointer-events: auto; }
 .hero__name { font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; white-space: nowrap; }
 .line { display: block; }
@@ -163,12 +171,12 @@ html:not(.js) .story__tap, html:not(.js) .story__bars { display: none; }
 html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .pedi__tab {
   aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: var(--white);
+  background: var(--glass); box-shadow: var(--glass-edge);
   font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.04em;
   transition: background-color var(--t-ui) ease, color var(--t-ui) ease, transform var(--t-press) var(--ease-out);
 }
 .pedi__tab:active { transform: scale(0.94); }
-.pedi__tab[aria-selected='true'] { background: var(--accent); color: var(--black); }
+.pedi__tab[aria-selected='true'] { background: var(--glass-gold); color: var(--black); }
 .pedi__panels { margin-top: 0.75rem; }
 .pedi__panel { background: var(--white); color: var(--black); padding: 1.25rem; }
 .pedi__panel + .pedi__panel { margin-top: 4px; }
@@ -190,7 +198,7 @@ html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .menu { background: var(--white); padding: var(--section) var(--margin) calc(var(--section) * 0.8); }
 .menu__side { display: contents; }
 .menu__hint { margin-top: 1rem; max-width: 34ch; }
-.menu__index { position: sticky; top: 0; z-index: 30; margin: 1.25rem calc(var(--margin) * -1) 0; background: var(--white); font-weight: 600; }
+.menu__index { position: sticky; top: 0; z-index: 30; margin: 1.25rem calc(var(--margin) * -1) 0; background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font-weight: 600; } /* taste-skill-ignore: the owner asked for a see-through glass style */
 .menu__index ul { display: flex; gap: 1.4rem; padding-inline: var(--margin); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .menu__index ul::-webkit-scrollbar { display: none; }
 .menu__index a { display: block; padding-block: 0.95rem; white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.32em; text-decoration-thickness: 0.18em; transition: text-decoration-color var(--t-hover) ease; }
@@ -217,7 +225,7 @@ html:not(.js) .pedi__tabs, html:not(.js) .pedi__ask { display: none; }
 .group__from { flex: none; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; font-weight: 600; }
 .group__from::after { content: '+'; font-size: 1.6rem; font-weight: 400; line-height: 0.7; width: 0.7em; text-align: center; transition: transform var(--t-ui) var(--ease-out); }
 .group[open] > .group__summary .group__from::after { transform: rotate(45deg); }
-[data-count]:not(:empty) { padding: 0.1rem 0.65rem; border-radius: 999px; background: var(--accent); color: var(--black); font-weight: 800; }
+[data-count]:not(:empty) { padding: 0.1rem 0.65rem; border-radius: 999px; background: var(--glass-gold-step); box-shadow: var(--glass-edge); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--black); font-weight: 800; } /* taste-skill-ignore: the owner asked for a see-through glass style */
 [data-count]:not(:empty) + [data-from] { display: none; }
 .group__body { padding: 1rem 0 1.75rem; }
 .group__intro { padding-inline: var(--margin); margin-bottom: 0.5rem; color: var(--soft); max-width: 44ch; }
@@ -296,29 +304,31 @@ a.visit__row:active { background: var(--tint-step); }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
   display: grid; grid-template-columns: 1fr 1.3fr 1.55fr; gap: 6px;
   padding: 0.5rem var(--margin); padding-bottom: calc(0.5rem + var(--safe-b));
-  background: var(--white);
+  pointer-events: none;
 }
 .quick__link {
   display: flex; align-items: center; justify-content: center; min-height: 3.5rem; border-radius: 999px;
-  background: var(--tint); color: var(--black); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
+  background: var(--glass); color: var(--black); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
+  box-shadow: var(--glass-float); pointer-events: auto;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); /* taste-skill-ignore: the owner asked for a see-through glass style */
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease;
 }
-.quick__link--book { background: var(--accent); color: var(--black); }
+.quick__link--book { background: var(--glass-gold); color: var(--black); }
 .quick__link:active { transform: scale(0.96); }
 .tally.is-on + .quick { display: none; }
 
 /* ---------- the running total: a bar that opens into the list ---------- */
 .tally {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  background: var(--white); color: var(--black);
+  color: var(--black); pointer-events: none;
   transform: translateY(100%); visibility: hidden;
   transition: transform 420ms var(--ease-out), visibility 0s linear 420ms;
 }
 .tally.is-on { transform: none; visibility: visible; transition: transform 420ms var(--ease-out), visibility 0s; }
 .tally__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 0.5rem var(--margin); padding-bottom: calc(0.5rem + var(--safe-b)); }
-.tally__toggle { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.75rem; min-height: 3.5rem; padding: 0.35rem 1.15rem; border-radius: 1.75rem; background: var(--tint); color: var(--black); line-height: 1.15; align-content: center; }
+.tally__toggle { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 0.75rem; min-height: 3.5rem; padding: 0.35rem 1.15rem; border-radius: 1.75rem; background: var(--glass); box-shadow: var(--glass-float); pointer-events: auto; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); /* taste-skill-ignore: the owner asked for a see-through glass style */ color: var(--black); line-height: 1.15; align-content: center; }
 .tally__count { grid-column: 1 / -1; font-size: var(--step-small); font-weight: 600; white-space: nowrap; }
-.tally__bar .button { padding-inline: 1.15rem; }
+.tally__bar .button { padding-inline: 1.15rem; box-shadow: var(--glass-float); pointer-events: auto; }
 @media (max-width: 22.4em) {
   .tally__count { white-space: normal; }
   .tally__toggle { padding-inline: 0.9rem; column-gap: 0.5rem; }
@@ -326,7 +336,7 @@ a.visit__row:active { background: var(--tint-step); }
 }
 .tally__total { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
 .tally__see { justify-self: end; white-space: nowrap; font-size: var(--step-small); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.09em; }
-.tally__sheet { max-height: min(60svh, 30rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem var(--margin) 0.5rem; }
+.tally__sheet { max-height: min(60svh, 30rem); overflow-y: auto; overscroll-behavior: contain; margin: 0 var(--margin); padding: 1.25rem 1.15rem 0.75rem; border-radius: 1.75rem; background: var(--glass-strong); box-shadow: var(--glass-float); pointer-events: auto; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); } /* taste-skill-ignore: the owner asked for a see-through glass style */
 .tally__list li { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.3rem; }
 .tally__list .tally__item { flex: 1 1 auto; font-weight: 600; }
 .tally__list .nums { white-space: nowrap; font-weight: 800; }
@@ -378,7 +388,7 @@ a.visit__row:active { background: var(--tint-step); }
   .only-wide { display: inline; }
   .quick { display: none; }
 
-  .nav { position: sticky; background: var(--white); color: var(--black); display: grid; grid-template-columns: auto 1fr auto; column-gap: clamp(2rem, 8vw, 10rem); }
+  .nav { position: sticky; background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--black); display: grid; grid-template-columns: auto 1fr auto; column-gap: clamp(2rem, 8vw, 10rem); }
   .nav__name { color: var(--accent); }
   .nav__name .logo { height: 2.25rem; }
   .nav__links { justify-content: space-between; gap: 1rem; }
@@ -413,7 +423,7 @@ a.visit__row:active { background: var(--tint-step); }
   .menu__title { grid-column: 1 / -1; }
   .menu__hint { grid-column: 1 / span 5; margin-bottom: 4rem; }
   .menu__side { display: block; grid-column: 1 / span 3; position: sticky; top: calc(var(--nav-h) + 1.5rem); }
-  .menu__index { position: static; margin: 0; background: none; }
+  .menu__index { position: static; margin: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; } /* taste-skill-ignore: the owner asked for a see-through glass style */
   .menu__index ul { display: block; padding: 0; overflow: visible; }
   .menu__index a { display: inline-block; padding-block: 0.25em; }
   .menu__list { grid-column: 5 / -1; margin: 0; }
@@ -475,9 +485,15 @@ a.visit__row:active { background: var(--tint-step); }
   .pedi__tab:not([aria-selected='true']):hover { background: var(--tint-step); }
   a.visit__row:hover { background: var(--tint-step); }
   .visit__row--book:hover, .visit__row--book:nth-of-type(n):hover { background: var(--accent-step); }
-  .quick__link:hover { background: var(--tint-step); }
+  .quick__link:hover { background: var(--glass-strong); }
+  .quick__link--book:hover { background: var(--glass-gold-step); }
   .group__pic { transition: transform 700ms var(--ease-out); }
   .group__summary:hover .group__pic { transform: scale(1.05); }
   .print img { transition: transform 700ms var(--ease-out); }
   .print:hover img { transform: scale(1.04); }
+}
+
+/* where the browser cannot blur what is behind, the glass turns nearly solid so words stay readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: rgb(255 255 255 / 0.92); --glass-strong: rgb(255 255 255 / 0.96); --glass-gold: rgb(200 147 47 / 0.96); --glass-gold-step: rgb(220 166 67 / 0.97); }
 }
