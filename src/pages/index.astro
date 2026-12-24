@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site, hours, hoursText, photos } from '../data/site';
 import { pedicures, groups, waxing, money } from '../data/menu';
+import type { Group } from '../data/menu';
 import { logo } from '../data/logo';
 
 const year = new Date().getFullYear();
@@ -9,19 +10,23 @@ const title = 'Classy Nails & Spa | Nail salon in Columbus, GA';
 const description =
   'Manicures, pedicures, acrylics, dipping powder, Gel X and waxing on Talokas Lane in Columbus, Georgia, since 2009. See every price and book online.';
 
-// Two columns of the menu on wide screens; `order` restores the reading order on a phone.
+// The whole price list in reading order. Waxing joins the other groups so one list holds every price.
+const waxGroup: Group = {
+  id: 'waxing',
+  name: 'Waxing',
+  short: 'wax',
+  intro: 'Priced per area.',
+  items: waxing.map((w) => ({ ...w, full: `${w.name} wax` })),
+};
 const order = ['manicure', 'manicure-extras', 'pedicure-extras', 'acrylic', 'dipping', 'builder-gel', 'gel-x', 'gel-polish', 'enhancement-extras', 'kids'];
-const byId = (id: string) => groups.find((g) => g.id === id)!;
-const columns = [
-  ['manicure', 'manicure-extras', 'pedicure-extras', 'kids'].map(byId),
-  ['acrylic', 'dipping', 'builder-gel', 'gel-x', 'gel-polish', 'enhancement-extras'].map(byId),
-];
+const menu: Group[] = [...order.map((id) => groups.find((g) => g.id === id)!), waxGroup];
+const from = (g: Group) => `from $${Math.min(...g.items.map((i) => i.price))}`;
 
-// The photograph shown beside the menu for each group.
+// The photograph shown beside the menu for each group, on screens wide enough to hold one.
 const previews = [
   { key: 'manicure', photo: photos.n2, groups: ['manicure'] },
   { key: 'art', photo: photos.n3, groups: ['manicure-extras', 'enhancement-extras'] },
-  { key: 'room', photo: photos.roomTall, groups: ['pedicure-extras'] },
+  { key: 'room', photo: photos.roomTall, groups: ['pedicure-extras', 'waxing'] },
   { key: 'acrylic', photo: photos.n4, groups: ['acrylic'] },
   { key: 'dipping', photo: photos.n9, groups: ['dipping'] },
   { key: 'builder', photo: photos.n6, groups: ['builder-gel'] },
@@ -29,30 +34,35 @@ const previews = [
   { key: 'polish', photo: photos.n5, groups: ['gel-polish'] },
   { key: 'kids', photo: photos.n8, groups: ['kids'] },
 ];
-const previewOf = (groupId: string) => previews.find((p) => p.groups.includes(groupId))!.key;
+const photoOf = (groupId: string) => previews.find((p) => p.groups.includes(groupId))!.photo;
 
-const facts = [
-  { label: 'Open since', value: String(site.since) },
-  { label: 'Gel polish', value: 'Guaranteed for 14 days' },
-  { label: 'Tools', value: 'Sterilized, with disposable files, buffers and liners' },
-  { label: 'Products', value: 'Only the most trusted brands' },
+const prints = [
+  { photo: photos.n4, alt: 'Long coffin nails in white and nude with rhinestones and sculpted flowers', caption: 'Long coffin set with stones and flowers' },
+  { photo: photos.n5, alt: 'Square nails with pink outlines and pink marble accents', caption: 'Pink outline and marble' },
+  { photo: photos.n3, alt: 'Almond nails outlined in black with small star accents', caption: 'Black outline French with stars' },
+  { photo: photos.n9, alt: 'Short natural nails with flecks of gold foil', caption: 'Short and natural, with gold foil' },
+  { photo: photos.n6, alt: 'French tips finished with a line of silver glitter', caption: 'French tips with a glitter line' },
+  { photo: photos.n2, alt: 'Nude almond nails with white swirls', caption: 'White swirls on nude' },
+  { photo: photos.n8, alt: 'Soft pink almond nails with a tiny heart, holding a car key', caption: 'Soft pink with a single heart' },
 ];
 
-const gallery = [
-  { photo: photos.n4, alt: 'Long coffin nails in white and nude with rhinestones and sculpted flowers', caption: 'Long coffin set with stones and flowers', slot: 'a1' },
-  { photo: photos.n5, alt: 'Square nails with pink outlines and pink marble accents', caption: 'Pink outline and marble', slot: 'a2' },
-  { photo: photos.n3, alt: 'Almond nails outlined in black with small star accents', caption: 'Black outline French with stars', slot: 'b1' },
-  { photo: photos.n9, alt: 'Short natural nails with flecks of gold foil', caption: 'Short and natural, with gold foil', slot: 'b2' },
-  { photo: photos.n6, alt: 'French tips finished with a line of silver glitter', caption: 'French tips with a glitter line', slot: 'c1' },
-  { photo: photos.n2, alt: 'Nude almond nails with white swirls', caption: 'White swirls on nude', slot: 'c2' },
-  { photo: photos.n8, alt: 'Soft pink almond nails with a tiny heart, holding a car key', caption: 'Soft pink with a single heart', slot: 'd1' },
+// Three things we promise, set beside one photograph of the room.
+const promises = [
+  { name: 'Step in and relax', say: 'Fresh citrus scents, flowers on every surface, and plush massaging chairs.' },
+  { name: 'Clean tools, every client', say: 'Our tools are sterilized, and the files, buffers and liners are disposable.' },
+  { name: 'Gel polish, guaranteed 14 days', say: 'We use only the most trusted brands, and our gel polish is guaranteed for fourteen days.' },
 ];
 
-// Georgia, drawn from its border coordinates, with Columbus marked on the Chattahoochee.
-const border = [[-85.605,34.985],[-84.32,34.99],[-83.62,34.99],[-83.11,35.0],[-83.35,34.72],[-83.07,34.52],[-82.9,34.48],[-82.72,34.15],[-82.56,33.94],[-82.25,33.75],[-82.03,33.53],[-81.93,33.34],[-81.7,33.1],[-81.49,32.95],[-81.41,32.63],[-81.28,32.55],[-81.13,32.12],[-80.89,32.03],[-81.13,31.72],[-81.18,31.5],[-81.3,31.2],[-81.4,30.95],[-81.45,30.71],[-81.9,30.83],[-82.02,30.79],[-82.04,30.36],[-82.21,30.57],[-83.5,30.65],[-84.86,30.71],[-85.0,31.0],[-85.1,31.55],[-85.05,32.06],[-84.93,32.3],[-85.0,32.5],[-85.18,32.87]];
-const project = ([lon, lat]: number[]) => [Math.round((lon + 85.7) * 84.15), Math.round((35.1 - lat) * 100)];
-const georgia = border.map(project).map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ') + ' Z';
-const [cx, cy] = project([-84.93, 32.49]);
+// The first screen is a story: the salon's own work, one photograph at a time.
+const story = [
+  { photo: photos.n1, alt: 'Almond nails with hot pink French tips, holding a teal bottle', caption: 'Hot pink French tips', pos: '18% 30%' },
+  { photo: photos.n4, alt: 'Long coffin nails in white and nude with rhinestones and sculpted flowers', caption: 'Long coffin set with stones and flowers', pos: '22% 35%' },
+  { photo: photos.n2, alt: 'Nude almond nails with white swirls', caption: 'White swirls on nude', pos: '100% 35%' },
+  { photo: photos.n5, alt: 'Square nails with pink outlines and pink marble accents', caption: 'Pink outline and marble', pos: '35% 35%' },
+];
+
+const lowest = Math.min(...pedicures.map((p) => p.price));
+const highest = Math.max(...pedicures.map((p) => p.price));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -101,10 +111,10 @@ const jsonLd = {
 <html lang="en-US">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0a0a" />
     <link rel="canonical" href="https://classynailspacolumbus.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
@@ -116,9 +126,10 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={photos.storefront.src} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href={new URL(photos.n1.src).origin} />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
@@ -131,15 +142,15 @@ const jsonLd = {
     </svg>
 
     <header class="nav">
-      <nav class="nav__links" aria-label="Sections">
-        <a class="link" href="#menu">Menu</a>
-        <a class="link only-wide" href="#pedicures">Pedicures</a>
-        <a class="link only-wide" href="#gallery">Gallery</a>
-        <a class="link" href="#visit">Hours<span class="only-wide"> &amp; location</span></a>
-      </nav>
       <a class="nav__name" href="#top" aria-label={site.name}>
         <svg class="logo" viewBox={`0 0 ${logo.w} ${logo.h}`} aria-hidden="true"><use href="#logo" /></svg>
       </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a class="link only-wide" href="#pedicures">Pedicures</a>
+        <a class="link" href="#menu">Menu</a>
+        <a class="link only-wide" href="#gallery">Gallery</a>
+        <a class="link" href="#visit" data-open-short>Hours</a>
+      </nav>
       <div class="nav__end">
         <a class="link nav__phone nums" href={site.phoneHref}>{site.phone}</a>
         <a class="button nav__book" href={site.booking} target="_blank" rel="noopener">Book online</a>
@@ -147,220 +158,200 @@ const jsonLd = {
     </header>
 
     <main id="main">
-      <!-- Hero: the name stepping across the screen, two photographs set against the step -->
+      <!-- Hero: a story of our own work filling the screen, the name held over it -->
       <section class="hero" id="top">
-        <figure class="hero__small" data-rise style="--i:3">
-          <img src={photos.roomWide.src} width={photos.roomWide.w} height={photos.roomWide.h} alt={photos.roomWide.alt} />
-        </figure>
-        <h1 class="hero__title">
-          <span class="line"><span data-line style="--i:0">Classy</span></span>
-          <span class="line line--step"><span data-line style="--i:1">Nails &amp; Spa</span></span>
-        </h1>
-        <figure class="hero__tall" data-rise style="--i:2">
-          <img src={photos.n1.src} width={photos.n1.w} height={photos.n1.h} alt="Almond nails with hot pink French tips, holding a teal bottle" fetchpriority="high" />
-        </figure>
-        <div class="hero__say" data-rise style="--i:4">
-          <p class="hero__line">A nail spa on Talokas Lane in Columbus, Georgia, since {site.since}.</p>
-          <p class="hero__status">
+        <div class="story" data-story>
+          <div class="story__bars" aria-hidden="true">
+            {story.map(() => <span><i></i></span>)}
+          </div>
+          {story.map((s, i) => (
+            <figure class={`story__slide${i === 0 ? ' is-on' : ''}`}>
+              {i === 0
+                ? <img src={s.photo.src} width={s.photo.w} height={s.photo.h} alt={s.alt} fetchpriority="high" style={`--pos:${s.pos}`} />
+                : <img data-src={s.photo.src} width={s.photo.w} height={s.photo.h} alt={s.alt} style={`--pos:${s.pos}`} />}
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+          <button class="story__tap story__tap--prev" type="button" aria-label="Previous photograph"></button>
+          <button class="story__tap story__tap--next" type="button" aria-label="Next photograph"></button>
+        </div>
+        <div class="hero__text">
+          <h1 class="hero__name">
+            <span class="line hero__first"><span data-line style="--i:0">Classy</span></span>
+            <span class="line hero__second"><span data-line style="--i:1">Nails &amp; Spa</span></span>
+          </h1>
+          <p class="hero__line" data-rise style="--i:2">A nail spa on Talokas Lane in Columbus, Georgia, since {site.since}.</p>
+          <p class="hero__status" data-rise style="--i:3">
             <span data-open-status>Mon–Sat 9:30 AM to 7 PM, Sun 12 to 5 PM</span>.
             <a class="link-plain" href={site.directions} target="_blank" rel="noopener">Get directions</a>
           </p>
-          <a class="button" href={site.booking} target="_blank" rel="noopener">Book online, from $20</a>
+          <a class="button hero__book" href={site.booking} target="_blank" rel="noopener" data-rise style="--i:4">Book online, from $20</a>
         </div>
       </section>
 
-      <!-- About: a wide photograph of the door, a colour tile with the place on the map, four facts -->
-      <section class="about wrap" id="about" aria-labelledby="about-title">
-        <h2 class="head" id="about-title" data-reveal>On Talokas Lane since {site.since}</h2>
-        <p class="about__lead" data-reveal style="--i:1">
-          Classy Nails and Spa was welcomed by the local community in {site.since}. We work hard to make sure every client gets
-          priority service from the most experienced nail technicians in the area.
-        </p>
-        <div class="about__tiles">
-          <figure class="about__photo">
-            <div class="shutter" data-reveal>
-              <img src={photos.storefront.src} width={photos.storefront.w} height={photos.storefront.h} alt={photos.storefront.alt} loading="lazy" />
-            </div>
-            <figcaption data-reveal style="--i:2">
-              From the minute you step in, you relax: fresh citrus scents, flowers on every surface, and plush massaging chairs.
-            </figcaption>
-          </figure>
-          <div class="about__side">
-            <div class="about__map" data-reveal style="--i:1">
-              <svg viewBox="0 0 415 485" role="img" aria-label="Outline of Georgia with Columbus marked on its western edge">
-                <path d={georgia} />
-                <circle cx={cx} cy={cy} r="15" />
-              </svg>
-              <p>Columbus, Georgia</p>
-            </div>
-            <dl class="about__facts" data-reveal style="--i:2">
-              {facts.map((f) => (
-                <div>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
+      <!-- Pedicures: the offer as one line with its prices, then a picker by the minutes you have -->
+      <section class="pedi" id="pedicures" aria-labelledby="pedicures-title">
+        <h2 class="head pedi__head" id="pedicures-title" data-reveal>
+          <span>Six pedicures,</span>
+          <span class="nums">${lowest} to ${highest}</span>
+        </h2>
+        <div class="pedi__body">
+          <p class="pedi__ask" id="pedi-ask" data-reveal style="--i:1">How many minutes do you have?</p>
+          <div class="pedi__tabs" role="tablist" aria-labelledby="pedi-ask" data-reveal style="--i:2">
+            {pedicures.map((p, i) => (
+              <button class="pedi__tab nums" type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                {p.minutes}<span class="sr-only"> minutes, {p.name} pedicure</span>
+              </button>
+            ))}
+          </div>
+          <div class="pedi__panels" data-reveal style="--i:3">
+            {pedicures.map((p, i) => (
+              <article class={`pedi__panel${i === 0 ? ' is-on' : ''}`} role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`}>
+                <div class="pedi__top">
+                  <h3 class="pedi__name">{p.name} pedicure <span class="pedi__time nums">{p.minutes} minutes</span></h3>
+                  <p class="pedi__price nums">${p.price}</p>
                 </div>
-              ))}
-            </dl>
+                <p class="pedi__what">{p.includes}</p>
+                {p.scents && <p class="pedi__scents">Choose a scent: {p.scents}.</p>}
+                <button class="button pedi__add pick" type="button" data-item={p.id} data-name={`${p.name} pedicure`} data-price={p.price} aria-pressed="false">
+                  <span class="when-off">Add to my visit</span>
+                  <span class="when-on">Added. Tap to remove</span>
+                </button>
+              </article>
+            ))}
           </div>
+          <p class="pedi__note" data-reveal>
+            Add gel color to any pedicure for $20, with no charge for take off. Foot massage and the other
+            <a class="link-plain" href="#pedicure-extras">pedicure extras</a> are in the menu below.
+          </p>
         </div>
       </section>
 
-      <!-- Pedicures: a statement, then the six of them as a table pushed to the right -->
-      <section class="lineup" id="pedicures" aria-labelledby="pedicures-title">
-        <div class="wrap">
-          <h2 class="head lineup__head" id="pedicures-title" data-reveal>
-            <span>Six pedicures,</span> <span>30 to 60 minutes</span>
-          </h2>
-          <div class="lineup__body">
-            <figure class="lineup__photo">
-              <div class="shutter" data-reveal>
-                <img src={photos.roomTall.src} width={photos.roomTall.w} height={photos.roomTall.h} alt={photos.roomTall.alt} loading="lazy" />
-              </div>
-            </figure>
-            <div class="lineup__table">
-              <ul class="lineup__rows">
-                {pedicures.map((p, i) => (
-                  <li data-reveal style={`--i:${i}`}>
-                    <button class="lineup__row pick" type="button" data-item={p.id} data-name={`${p.name} pedicure`} data-price={p.price} aria-pressed="false">
-                      <span class="lineup__name">{p.name} <span class="lineup__time nums">{p.minutes} minutes</span></span>
-                      <span class="lineup__what">
-                        {p.includes}
-                        {p.scents && <span class="lineup__scents">Scents: {p.scents}.</span>}
-                      </span>
-                      <span class="lineup__price nums">${p.price}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <p class="lineup__note" data-reveal>
-                Add gel color to any pedicure for $20, with no charge for take off. Foot massage and the other
-                <a class="link-plain" href="#pedicure-extras">pedicure extras</a> are in the menu below.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- The full menu: prices set like a menu, a photograph that follows the group you are reading -->
-      <section class="menu wrap" id="menu" aria-labelledby="menu-title">
+      <!-- The full menu: every price, in groups that open under the thumb -->
+      <section class="menu" id="menu" aria-labelledby="menu-title">
+        <h2 class="head menu__title" id="menu-title" data-reveal><span>The full menu,</span> <span>every price</span></h2>
+        <p class="menu__hint" data-reveal style="--i:1">Tap any price and we add it to your visit. A price with a + starts at that amount.</p>
         <div class="menu__side">
-          <h2 class="head menu__title" id="menu-title" data-reveal>The full menu</h2>
-          <p class="menu__hint" data-reveal style="--i:1">Tap anything and we add it up for you. A price with a + starts at that amount.</p>
-          <ul class="menu__index" data-reveal style="--i:2">
-            {order.map(byId).map((g) => (
-              <li><a href={`#${g.id}`} data-preview={previewOf(g.id)}>{g.name}</a></li>
-            ))}
-          </ul>
-          <div class="menu__frame" data-reveal style="--i:3">
-            {previews.map((p, i) => (
-              <img class={i === 0 ? 'is-on' : ''} data-preview-img={p.key} src={p.photo.src} width={p.photo.w} height={p.photo.h} alt="" loading="lazy" />
-            ))}
-          </div>
+          <nav class="menu__index" aria-label="Menu groups">
+            <ul>
+              {menu.map((g) => (
+                <li><a href={`#${g.id}`}>{g.name}</a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div class="menu__list">
-          {columns.map((col) => (
-            <div class="menu__col">
-              {col.map((g) => (
-                <section class="group" id={g.id} style={`--order:${order.indexOf(g.id)}`} data-preview={previewOf(g.id)} aria-labelledby={`${g.id}-title`}>
-                  <h3 class="group__name" id={`${g.id}-title`} data-reveal>{g.name}</h3>
-                  {g.intro && <p class="group__intro" data-reveal style="--i:1">{g.intro}</p>}
-                  <ul class="group__rows" data-reveal style="--i:2">
-                    {g.items.map((item) => (
-                      <li>
-                        <button class="row pick" type="button" data-item={item.id} data-name={item.full ?? `${item.name}, ${g.short}`} data-price={item.price} data-plus={item.plus ? '1' : undefined} aria-pressed="false">
-                          <span class="row__line">
-                            <span class="row__name">{item.name}</span>
-                            <span class="row__price nums">{money(item)}</span>
-                          </span>
-                          {item.note && <span class="row__note">{item.note}</span>}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- Waxing: plain names in columns -->
-      <section class="book wrap" id="waxing" aria-labelledby="waxing-title">
-        <div class="book__side">
-          <h2 class="book__title" id="waxing-title" data-reveal>Waxing</h2>
-          <p class="book__note" data-reveal style="--i:1">
-            Priced per area. Call <a class="link-plain nums" href={site.phoneHref}>{site.phone}</a> with any question.
-          </p>
-        </div>
-        <ul class="book__names" data-reveal style="--i:2">
-          {waxing.map((w) => (
-            <li>
-              <button class="book__name pick" type="button" data-item={w.id} data-name={`${w.name} wax`} data-price={w.price} data-plus={w.plus ? '1' : undefined} aria-pressed="false">
-                <span>{w.name}</span> <span class="nums">{money(w)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Gallery: the work, in staggered pairs -->
-      <section class="gallery" id="gallery" aria-label="Nails from our chairs">
-        <div class="wrap gallery__grid">
-          {gallery.map((g) => (
-            <figure class={`gallery__item gallery__item--${g.slot}`}>
-              <div class="shutter" data-reveal>
-                <img src={g.photo.src} width={g.photo.w} height={g.photo.h} alt={g.alt} loading="lazy" />
+          {menu.map((g) => (
+            <details class="group" id={g.id} open>
+              <summary class="group__summary">
+                <img class="group__pic" src={photoOf(g.id).src} width={photoOf(g.id).w} height={photoOf(g.id).h} alt="" loading="lazy" decoding="async" />
+                <h3 class="group__name">{g.name}</h3>
+                <span class="group__from nums"><span data-count></span><span data-from>{from(g)}</span></span>
+              </summary>
+              <div class="group__body">
+                {g.intro && <p class="group__intro">{g.intro}</p>}
+                <ul class="group__rows">
+                  {g.items.map((item) => (
+                    <li>
+                      <button class="row pick" type="button" data-item={item.id} data-name={item.full ?? `${item.name}, ${g.short}`} data-price={item.price} data-plus={item.plus ? '1' : undefined} aria-pressed="false">
+                        <span class="row__line">
+                          <span class="row__name">{item.name}</span>
+                          <span class="row__price nums">{money(item)}</span>
+                        </span>
+                        {item.note && <span class="row__note">{item.note}</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <figcaption data-reveal style="--i:2">{g.caption}</figcaption>
+            </details>
+          ))}
+        </div>
+        <!-- On a phone only the first group starts open. Runs before the first paint, so nothing jumps. -->
+        <script is:inline>
+          if (matchMedia('(max-width: 47.99em)').matches) document.querySelectorAll('#menu details.group').forEach(function (d, i) { if (i) d.open = false; });
+        </script>
+      </section>
+
+      <!-- Gallery: our own work, edge to edge with nothing between -->
+      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery__stage">
+        <h2 class="gallery__words" id="gallery-title"><span>Our</span> <span>work</span></h2>
+        <div class="gallery__strip">
+          {prints.map((g, i) => (
+            <figure class="print" data-reveal style={`--i:${Math.min(i, 3)}`}>
+              <img src={g.photo.src} width={g.photo.w} height={g.photo.h} alt={g.alt} loading="lazy" decoding="async" />
+              <figcaption>{g.caption}</figcaption>
             </figure>
           ))}
-          <p class="gallery__more" data-reveal>
-            Every set here was done in our chairs.
-            <a class="link-plain" href={site.social[0].href} target="_blank" rel="noopener">See more on Instagram</a>
+        </div>
+        </div>
+        <p class="gallery__more">
+          Every set here was done in our chairs.
+          <a class="link-plain" href={site.social[0].href} target="_blank" rel="noopener">See more on Instagram</a>
+        </p>
+      </section>
+
+      <!-- About: the room filling the screen, then three promises -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <figure class="about__photo">
+          <img src={photos.roomTall.src} width={photos.roomTall.w} height={photos.roomTall.h} alt={photos.roomTall.alt} loading="lazy" decoding="async" />
+          <figcaption>
+            <h2 class="head about__title" id="about-title" data-reveal><span>On Talokas Lane</span> <span>since {site.since}</span></h2>
+          </figcaption>
+        </figure>
+        <div class="about__body">
+          <p class="about__lead" data-reveal>
+            Classy Nails and Spa was welcomed by the local community in {site.since}. We work hard to make sure every client gets priority service from the most experienced nail technicians in the area.
           </p>
+          <ul class="about__promises">
+            {promises.map((p, i) => (
+              <li data-reveal style={`--i:${i}`}>
+                <strong>{p.name}</strong>
+                <span>{p.say}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <!-- Visit: one card on the real map of the street -->
+      <!-- Visit: hours, door and telephone as rows of display type, each one a thing to tap -->
       <section class="visit" id="visit" aria-labelledby="visit-title">
-        <div class="visit__map">
-          <iframe
-            title="Map showing Classy Nails and Spa on Talokas Lane, Columbus"
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3363.606464944663!2d-84.878785!3d32.536656!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f3346d429563cb%3A0xcb633f101995aa6d!2sClassy%20Nails%20and%20Spa!5e0!3m2!1sen!2sus!4v1735183179271!5m2!1sen!2sus"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            tabindex="-1"></iframe>
-        </div>
-        <div class="visit__card" data-reveal>
-          <h2 class="visit__title" id="visit-title">Come by</h2>
-          <p class="visit__status" data-open-status></p>
-          <address>
-            {site.street}<br />{site.city}
-          </address>
-          <dl class="visit__hours">
-            {hoursText.map((h) => (
-              <div data-days={h.on.join(',')}>
-                <dt>{h.days}</dt>
-                <dd class="nums">{h.time}</dd>
-              </div>
-            ))}
-          </dl>
-          <p class="visit__links">
-            <a class="link-plain nums" href={site.phoneHref}>{site.phone}</a>
-            <a class="link-plain" href={site.directions} target="_blank" rel="noopener">Get directions</a>
-          </p>
-          <a class="button visit__book" href={site.booking} target="_blank" rel="noopener">Book online</a>
-        </div>
+        <figure class="visit__photo">
+          <img src={photos.storefront.src} width={photos.storefront.w} height={photos.storefront.h} alt={photos.storefront.alt} loading="lazy" decoding="async" />
+          <figcaption>
+            <h2 class="head visit__title" id="visit-title" data-open-short>Come by</h2>
+            <p class="visit__small" data-open-detail>We are open seven days a week</p>
+          </figcaption>
+        </figure>
+        {hoursText.map((h, i) => (
+          <div class="visit__row" data-days={h.on.join(',')} data-reveal style={`--i:${i + 1}`}>
+            <p class="visit__big">{h.days}</p>
+            <p class="visit__small nums">{h.time}</p>
+          </div>
+        ))}
+        <a class="visit__row" href={site.directions} target="_blank" rel="noopener" data-reveal>
+          <span class="visit__big nums">{site.street.split(',')[0]}</span>
+          <span class="visit__small">{site.street.split(', ')[1]}, {site.city}. Get directions</span>
+        </a>
+        <a class="visit__row" href={site.phoneHref} data-reveal>
+          <span class="visit__big nums">{site.phone}</span>
+          <span class="visit__small">Tap to call</span>
+        </a>
+        <a class="visit__row visit__row--book" href={site.booking} target="_blank" rel="noopener" data-reveal>
+          <span class="visit__big">Book online</span>
+          <span class="visit__small">Opens our scheduler</span>
+        </a>
       </section>
     </main>
 
     <!-- Footer: the name first, the ways to reach us under it -->
     <footer class="footer">
-      <div class="footer__mark wrap">
+      <div class="footer__mark">
         <svg class="logo" viewBox={`0 0 ${logo.w} ${logo.h}`} role="img" aria-label={site.name}><use href="#logo" /></svg>
       </div>
-      <div class="footer__row wrap">
+      <div class="footer__row">
         <ul class="footer__reach">
           <li><a class="link nums" href={site.phoneHref}>{site.phone}</a></li>
           <li><a class="link" href={site.booking} target="_blank" rel="noopener">Book online</a></li>
@@ -370,11 +361,11 @@ const jsonLd = {
           <nav aria-label="Footer">
             <p>On this page</p>
             <ul>
-              <li><a class="link" href="#about">About</a></li>
               <li><a class="link" href="#pedicures">Pedicures</a></li>
               <li><a class="link" href="#menu">Menu and prices</a></li>
               <li><a class="link" href="#waxing">Waxing</a></li>
               <li><a class="link" href="#gallery">Gallery</a></li>
+              <li><a class="link" href="#about">About</a></li>
             </ul>
           </nav>
           <div>
@@ -385,7 +376,7 @@ const jsonLd = {
               ))}
             </ul>
           </div>
-          <div>
+          <div class="footer__find">
             <p>Find us</p>
             <ul>
               <li>{site.street}</li>
@@ -395,25 +386,36 @@ const jsonLd = {
           </div>
         </div>
       </div>
-      <div class="footer__legal wrap">
+      <div class="footer__legal">
         <p>© {year} {site.name}. Professional nail care in Columbus, Georgia.</p>
         <a class="link-plain" href="#top">Back to top</a>
       </div>
     </footer>
 
-    <!-- The running total. Hidden until something is picked. -->
-    <aside class="tally" id="tally" aria-label="Your visit" aria-live="polite" inert>
-      <p class="tally__sum"><span id="tally-count"></span><span class="tally__names" id="tally-names"></span></p>
-      <p class="tally__total nums" id="tally-total"></p>
-      <button class="tally__clear link-plain" type="button" id="tally-clear">Clear</button>
-      <a class="button" href={site.booking} target="_blank" rel="noopener">Book this visit</a>
+    <!-- The running total. Hidden until something is picked; opens into the list of what you chose. -->
+    <aside class="tally" id="tally" aria-label="Your visit" inert>
+      <div class="tally__sheet" id="tally-sheet" hidden>
+        <ul class="tally__list" id="tally-list"></ul>
+        <p class="tally__fine">
+          A price with a + starts at that amount. Choose the same services when you book.
+          <button class="link-plain tally__clear" type="button" id="tally-clear">Clear all</button>
+        </p>
+      </div>
+      <div class="tally__bar">
+        <button class="tally__toggle" type="button" id="tally-toggle" aria-expanded="false" aria-controls="tally-sheet">
+          <span class="tally__count" id="tally-count" aria-live="polite"></span>
+          <span class="tally__total nums" id="tally-total"></span>
+          <span class="tally__see">See list</span>
+        </button>
+        <a class="button" href={site.booking} target="_blank" rel="noopener">Book this visit</a>
+      </div>
     </aside>
 
     <!-- On a phone: the three things people come to do, under the thumb. Gives way to the running total. -->
     <nav class="quick" aria-label="Call, directions and booking">
       <a class="quick__link" href={site.phoneHref} aria-label={`Call ${site.phone}`}>Call</a>
       <a class="quick__link" href={site.directions} target="_blank" rel="noopener">Directions</a>
-      <a class="quick__link quick__link--book" href={site.booking} target="_blank" rel="noopener">Book</a>
+      <a class="quick__link quick__link--book" href={site.booking} target="_blank" rel="noopener">Book online</a>
     </nav>
 
     <script define:vars={{ hours }} is:inline>
